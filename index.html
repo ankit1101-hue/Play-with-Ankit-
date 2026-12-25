@@ -70,6 +70,7 @@ function Login({user,profile}){
   <form key=${profile?.playerId||"new"} onSubmit=${save}>
   <input name="name" placeholder="Player name" defaultValue=${profile?.name} maxLength="30" required />
   <input name="ffuid" placeholder="Free Fire UID" defaultValue=${profile?.ffuid} pattern="[0-9]{6,15}" required />
+  <input name="upi" placeholder="UPI ID (for prize only)" defaultValue=${profile?.upi} />
   <button className="btn">Save profile</button> <button type="button" className="btn alt" onClick=${()=>A.signOut(auth)}>Log out</button></form></div>`;
 }
 
@@ -128,7 +129,7 @@ function Admin({ts}){
      <button className="btn ml-2" onClick=${()=>confirm("Remove player?")&&run(async()=>{const b=F.writeBatch(db);b.delete(d("registrations",r.id));b.update(d("tournaments",sel),{joined:F.increment(-1)});await b.commit()})}>Remove</button></div>`)}</div>`}
   <h2>Announcement</h2><form onSubmit=${e=>{const x=form(e);run(()=>F.addDoc(col("announcements"),{...x,at:Date.now()}),"Sent");e.target.reset()}}>
    <textarea name="text" required></textarea><button className="btn">Send announcement</button></form>
-  <h2>Users</h2>${users.map(u=>html`<div key=${u.id} className="card">${u.name} | ${u.playerId}
+  <h2>Users</h2>${users.map(u=>html`<div key=${u.id} className="card">${u.name} | ${u.playerId} | ${u.upi}
    <button className="btn ml-2" onClick=${()=>run(()=>F.updateDoc(d("users",u.id),{blocked:!u.blocked}))}>${u.blocked?"Unblock":"Block"}</button></div>`)}</div>`;
 }
 
