@@ -135,7 +135,7 @@ function Admin({ts}){
 
 const PAGES={
  about:["About us","PLAY WITH ANKIT runs free-to-enter Free Fire MAX community tournaments. It is not affiliated with or endorsed by Garena."],
- contact:["Contact us","Email: add-your-email@example.com"],
+ contact:["Contact us","Email: ankitsingh46673@gmail.com"],
  privacy:["Privacy policy","We store your login email or phone number, player name, Free Fire UID and match registrations to run tournaments. Your data is kept in Google Firebase and is not sold. Contact us to have it deleted."],
  terms:["Terms and conditions","Entry is free. No deposits, bets or stakes are accepted. Hacks, emulator abuse and teaming lead to disqualification. Prizes are provided by the organiser or sponsors, and the admin's result decision is final."],
  gaming:["Responsible gaming","Take breaks, put study, sleep and health first, and never pay anyone who claims to sell a slot or a win. Players under 18 need a parent's permission."]
@@ -174,6 +174,7 @@ function App(){
   ${page==="admin"&&(isAdmin?html`<${Admin} ts=${ts}/>`:html`<p>Admin access only. Log in with the owner account.</p>`)}
   ${PAGES[page]&&html`<h2>${PAGES[page][0]}</h2><p className="max-w-prose">${PAGES[page][1]}</p>`}
   <footer className="mt-12 border-t border-purple-900 py-6"><b>PLAY WITH ANKIT</b><p>Play Fair, Win Big.</p>
+  <p><a className="text-fuchsia-400 underline" href="https://t.me/Ankitpatel1201">Join our Telegram channel</a></p>
    <div className="flex flex-wrap gap-3 mt-2 text-fuchsia-400">${Object.entries(PAGES).map(([k,v])=>html`<a key=${k} href=${"#"+k}>${v[0]}</a>`)}</div></footer></main>
   <nav className="fixed bottom-0 inset-x-0 grid grid-cols-4 bg-zinc-950 border-t border-red-800">${[["home","Home"],["events","Events"],["winners","Winners"],["account","Account"]].map(([k,v])=>html`<a key=${k} href=${"#"+k} className=${"py-4 text-center "+(page===k?"text-red-500 font-semibold":"")}>${v}</a>`)}</nav></div>`;
 }
